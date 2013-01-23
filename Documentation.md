@@ -69,7 +69,7 @@ You may use 'Formation', or another alias, but 'Form' is recommended for the sak
 
 **Opening a Form that POSTS to an HTTPS URL:**
 
-	echo Form::open_secure('user/profile');
+	echo Form::openSecure('user/profile');
 
 **Specifying extra HTML attributes on a form open tag:**
 
@@ -77,11 +77,11 @@ You may use 'Formation', or another alias, but 'Form' is recommended for the sak
 
 **Opening a form that accepts file uploads:**
 
-	echo Form::open_for_files('users/profile');
+	echo Form::openForFiles('users/profile');
 
 **Opening a form that accepts file uploads and uses HTTPS:**
 
-	echo Form::open_secure_for_files('users/profile');
+	echo Form::openSecureForFiles('users/profile');
 
 **Closing a form:**
 
@@ -258,7 +258,7 @@ Of course, you may use `Form::setDefaults()` to populate select boxes without th
 
 	echo Form::select('animal', Form::offsetOptions(array('Tiger', 'Zebra', 'Elephant')), 'Select an animal');
 
-**Turn a simple array into a simple options array with numeric values that do start at one instead of zero:**
+**Turn a simple array into a simple options array with numeric values that start at one instead of zero:**
 
 	echo Form::select('number', Form::numberOptions(0, 180, 10));
 
@@ -294,13 +294,17 @@ If you do not set the first argument, "Submit" will be used as the label.
 
 You may use the built-in `Form::field()` macro to turn this:
 
-	echo Form::label('user.email');
-	echo Form::text('user.email');
-	echo Form::error('user.email');
+	<div class="field">
+		<?php echo Form::label('user.email');
+		echo Form::text('user.email');
+		echo Form::error('user.email'); ?>
+	</div>
 
 Into this:
 
 	echo Form::field('user.email');
+
+The field container element can be changed from a div to another HTML element and the "field" class can be changed as well in `config.php`.
 
 **Using field macro for a drop-down select box:**
 
@@ -308,7 +312,8 @@ Into this:
 
 **Using field macro for a set of radio buttons:**
 
-	echo Form::field('dinosaur', 'Favorite Dinosaur', 'radio-set', Form::simpleOptions(array('T-Rex', 'Parasaurolophus', 'Triceratops'))) }}
+	$options = Form::simpleOptions(array('T-Rex', 'Parasaurolophus', 'Triceratops'));
+	echo Form::field('dinosaur', 'Favorite Dinosaur', 'radio-set', $options);
 
 **Using field macro for a set of checkboxes:**
 
