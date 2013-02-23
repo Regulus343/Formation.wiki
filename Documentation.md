@@ -153,9 +153,29 @@ One of the most useful features of Formation is its ability to take an array, ob
 
 Formation makes use Laravel 4's Validator class. Using `Form::setValidation()` will create an instance of the Validator class (or many instances if array field names are used in the form setup). The reason the form's validation rules are passed through Formation to Validator is because Formation automatically adds an "error" class to the label and form field if an error is triggered. To do this, Formation needs a copy of the validation rules that have been set.
 
-	$rules = array('user.name' => 'required', //'user.name' can be used for an array field like "user[name]"
-				   'email' =>     'required|email');
+	$rules = array(
+		'user.name' => array('required'), //'user.name' can be used for an array field like "user[name]"
+		'email'     => array('required', 'email')
+	);
 	Form::setValidationRules($rules);
+
+**Validating all fields:**
+
+	if (Form::validated()) {
+		return true;
+	}
+
+**Validating fields in an array:**
+
+	if (Form::validated('user')) { //validates array fields with names like "user[name]" and "user[email]"
+		return true;
+	}
+
+	if (Form::validated('user.')) { //ending with a "." allows us to validate fields like "user[0][name]" and "user[1][name]"
+		return true;
+	}
+
+The last example can be used when you have many instances of an array field like `user` above. That example will validate all sub fields of `Input::get('user')`. Ending your name with a period lets Formation know that `user` is an array that may contain many sets of the same sub fields.
 
 <a name="labels"></a>
 ## Labels
